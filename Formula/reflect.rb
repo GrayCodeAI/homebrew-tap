@@ -2,26 +2,26 @@
 class Reflect < Formula
   desc "Terminal coding agent with spec-driven workflows, HTML mockups, and isolated child worktrees"
   homepage "https://graycodeai.com"
-  version "1.3.0"
+  version "1.3.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.0/reflect_1.3.0_darwin_arm64.tar.gz"
-      sha256 "056615d2604a7099072cf10881849dbc474fe47767217e2a20107fcc00e96892"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.1/reflect_1.3.1_darwin_arm64.tar.gz"
+      sha256 "4e979cb4b70dc8c76439b9f0caf77a23068ba9d79e9ceab986937528d3c75188"
     else
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.0/reflect_1.3.0_darwin_amd64.tar.gz"
-      sha256 "d5142879e826b08711183de10e0c572d8ed4604a26326dfe9b5cd6cc44dacc4b"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.1/reflect_1.3.1_darwin_amd64.tar.gz"
+      sha256 "f2c8462d1606dcfeba3e4f2a23b83f52d1137625250fc35dbe3b8ebae433e08d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.0/reflect_1.3.0_linux_arm64.tar.gz"
-      sha256 "c374f23382ec97755b1693fda731231598d47a098a5958ff2d3d151cff398591"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.1/reflect_1.3.1_linux_arm64.tar.gz"
+      sha256 "d5272398bd183c7c49291f5e01e9c7806430f6b48186dc7ac044d013d9d6b0f8"
     else
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.0/reflect_1.3.0_linux_amd64.tar.gz"
-      sha256 "2c567d95c58bee635e935447bea2817b926b359decf5b6fe401e54e6a34e39b8"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.1/reflect_1.3.1_linux_amd64.tar.gz"
+      sha256 "8e22f7c4c484233664d3b25a965016421efc22361002491575578001355d4944"
     end
   end
 
