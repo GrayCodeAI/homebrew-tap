@@ -5,6 +5,11 @@ class Reflect < Formula
   version "1.3.1"
   license "MIT"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.1/reflect_1.3.1_darwin_arm64.tar.gz"
@@ -27,9 +32,12 @@ class Reflect < Formula
 
   def install
     bin.install "reflect"
+    generate_completions_from_executable(bin/"reflect", "completion")
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/reflect --version")
+    assert_match "Usage:", shell_output("#{bin}/reflect --help")
+    assert_path_exists "#{bin}/reflect"
   end
 end

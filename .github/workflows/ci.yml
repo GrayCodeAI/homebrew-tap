@@ -1,0 +1,38 @@
+name: Formula audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: brew audit/style/test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      # Homebrew on Linux: no ruby binary is preinstalled, so use the
+      # official brew setup action instead of relying on a host toolchain.
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # main
+        with:
+          core: false
+          cask: false
+      - name: Audit, style-check, and test the formula
+        run: |
+          brew tap GrayCodeAI/tap "$(pwd)"
+          brew audit --strict GrayCodeAI/tap/reflect
+          brew style GrayCodeAI/tap/reflect
+          brew install --formula GrayCodeAI/tap/reflect
+          brew test GrayCodeAI/tap/reflect
