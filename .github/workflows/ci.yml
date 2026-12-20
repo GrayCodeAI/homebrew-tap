@@ -31,7 +31,9 @@ jobs:
           cask: false
       - name: Audit, style-check, and test the formula
         run: |
-          brew tap GrayCodeAI/tap "$(pwd)"
+          # setup-homebrew already registers the checked-out repo as a tap
+          # (symlinked from the workspace); re-tapping it with `brew tap`
+          # fails on the remote mismatch. Audit and test the tap in place.
           brew audit --strict GrayCodeAI/tap/reflect
           brew style GrayCodeAI/tap/reflect
           brew install --formula GrayCodeAI/tap/reflect
