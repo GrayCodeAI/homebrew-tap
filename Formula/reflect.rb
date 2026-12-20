@@ -2,7 +2,6 @@
 class Reflect < Formula
   desc "Terminal coding agent with spec-driven workflows, HTML mockups, and isolated child worktrees"
   homepage "https://graycodeai.com"
-  version "1.3.1"
   license "MIT"
 
   livecheck do
