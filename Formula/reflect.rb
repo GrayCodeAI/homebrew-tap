@@ -37,6 +37,8 @@ class Reflect < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/reflect --version")
     assert_match "Usage:", shell_output("#{bin}/reflect --help")
-    assert_path_exists "#{bin}/reflect"
+    assert_match "reflect", (bash_completion/"reflect").read
+    assert_match "reflect", (zsh_completion/"_reflect").read
+    assert_match "reflect", (fish_completion/"reflect.fish").read
   end
 end
