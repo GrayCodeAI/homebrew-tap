@@ -16,15 +16,18 @@ concurrency:
 
 jobs:
   audit:
-    name: brew audit/style/test
-    runs-on: ubuntu-latest
+    name: brew audit/style/test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      # Homebrew on Linux: no ruby binary is preinstalled, so use the
-      # official brew setup action instead of relying on a host toolchain.
+      # Register this checkout as the tap on both operating systems.
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # main
         with:
           core: false

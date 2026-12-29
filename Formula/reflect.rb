@@ -3,6 +3,7 @@ class Reflect < Formula
   desc "Terminal AI coding agent with spec-driven workflows"
   homepage "https://graycodeai.com"
   license "MIT"
+  version_scheme 1
 
   livecheck do
     url :url
@@ -11,21 +12,21 @@ class Reflect < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.1/reflect_1.3.1_darwin_arm64.tar.gz"
-      sha256 "4e979cb4b70dc8c76439b9f0caf77a23068ba9d79e9ceab986937528d3c75188"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.1/reflect_0.0.1_darwin_arm64.tar.gz"
+      sha256 "978960e8ab927ea9602e515c58a22fd99c4de674c0bef9a570aae1579205e511"
     else
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.1/reflect_1.3.1_darwin_amd64.tar.gz"
-      sha256 "f2c8462d1606dcfeba3e4f2a23b83f52d1137625250fc35dbe3b8ebae433e08d"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.1/reflect_0.0.1_darwin_amd64.tar.gz"
+      sha256 "8051fa2d7ffd6d741e39a03705d099a28fdca0fafa87f5d670573e2ac8227313"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.1/reflect_1.3.1_linux_arm64.tar.gz"
-      sha256 "d5272398bd183c7c49291f5e01e9c7806430f6b48186dc7ac044d013d9d6b0f8"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.1/reflect_0.0.1_linux_arm64.tar.gz"
+      sha256 "a2ea1466f6151e8bfdbcbc11e49ffee1fd125333a592692fc0f4a0b799f4290b"
     else
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v1.3.1/reflect_1.3.1_linux_amd64.tar.gz"
-      sha256 "8e22f7c4c484233664d3b25a965016421efc22361002491575578001355d4944"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.1/reflect_0.0.1_linux_amd64.tar.gz"
+      sha256 "3c9ce2e8aa4c9cc8e844fe0f63f9bf5e94970f8a4a2e40d6f742268f8d3539c9"
     end
   end
 
@@ -37,6 +38,8 @@ class Reflect < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/reflect --version")
     assert_match "Usage:", shell_output("#{bin}/reflect --help")
-    assert_path_exists "#{bin}/reflect"
+    assert_match "reflect", (bash_completion/"reflect").read
+    assert_match "reflect", (zsh_completion/"_reflect").read
+    assert_match "reflect", (fish_completion/"reflect.fish").read
   end
 end
