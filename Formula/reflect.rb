@@ -12,21 +12,21 @@ class Reflect < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.1/reflect_0.0.1_darwin_arm64.tar.gz"
-      sha256 "978960e8ab927ea9602e515c58a22fd99c4de674c0bef9a570aae1579205e511"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.2/reflect_0.0.2_darwin_arm64.tar.gz"
+      sha256 "731fcdc3ec74bb152f335c2f1ea028f19bcf8f1dd2281ace2294b47d164e3373"
     else
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.1/reflect_0.0.1_darwin_amd64.tar.gz"
-      sha256 "8051fa2d7ffd6d741e39a03705d099a28fdca0fafa87f5d670573e2ac8227313"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.2/reflect_0.0.2_darwin_amd64.tar.gz"
+      sha256 "5a1a5d74726a328211e33d6504d130f16863a8c460ecb091498e50a31864ba56"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.1/reflect_0.0.1_linux_arm64.tar.gz"
-      sha256 "a2ea1466f6151e8bfdbcbc11e49ffee1fd125333a592692fc0f4a0b799f4290b"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.2/reflect_0.0.2_linux_arm64.tar.gz"
+      sha256 "dcbfff17b2773910aa570d129c10c22f441152624afc390d8c1c4e3246875213"
     else
-      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.1/reflect_0.0.1_linux_amd64.tar.gz"
-      sha256 "3c9ce2e8aa4c9cc8e844fe0f63f9bf5e94970f8a4a2e40d6f742268f8d3539c9"
+      url "https://github.com/GrayCodeAI/reflect/releases/download/v0.0.2/reflect_0.0.2_linux_amd64.tar.gz"
+      sha256 "d1470aa7b5277f3a690bae236340911b353f4aa4042915780bda5935b6dd018f"
     end
   end
 
